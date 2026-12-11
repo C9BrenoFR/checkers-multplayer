@@ -1,0 +1,15 @@
+package org.example.game;
+
+public enum MoveStatus {
+    OK,
+    NOT_YOUR_TURN,
+    NOT_YOUR_PIECE,
+    INVALID_ORIGIN,
+    INVALID_DESTINATION,
+    INVALID_MOVEMENT,
+    INVALID_FORMAT,
+    INVALID_DIRECTION,
+    WHITE_WIN,
+    BLACK_WIN,
+    CAPTURE_REQUIRED
+}
