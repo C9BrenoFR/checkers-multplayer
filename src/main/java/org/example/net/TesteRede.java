@@ -1,10 +1,12 @@
 package org.example.net;
 
 import java.io.IOException;
+import java.util.Scanner;
 
 public class TesteRede {
     public static void main(String[] args) throws IOException {
-        boolean souHost = args.length > 0 && args[0].equals("host");
+        System.out.println("Digite 1 para hospedar ou 2 para entrar:");
+        boolean souHost = new Scanner(System.in).nextLine().trim().equals("1");
 
         if (souHost) System.out.println("Esperando convidado...");
 
