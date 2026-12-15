@@ -4,7 +4,7 @@ import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 
-public class Conexao implements AutoCloseable {
+public class Conexao implements Connection, AutoCloseable {
     private final Socket socket;
     private final BufferedReader entrada;
     private final PrintWriter saida;
