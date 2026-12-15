@@ -8,7 +8,22 @@ Implementação em Java do jogo de damas (checkers), com as regras básicas do j
 - Java 25
 - Maven
 
-## Como executar
+## Interface gráfica (Swing)
+
+Execute o método `main` de `org.example.ui.JanelaJogo` na IDE ou use o PowerShell na raiz do projeto.
+
+```powershell
+mvn compile
+java -cp target/classes org.example.ui.JanelaJogo
+```
+
+- **Jogar localmente** permite que duas pessoas alternem as jogadas no mesmo computador.
+- **Hospedar** inicia a partida como brancas e espera uma conexão TCP na porta 5000.
+- **Entrar por IP** conecta as pretas ao endereço do anfitrião. Para testar no mesmo computador, abra uma segunda janela e use `127.0.0.1`.
+
+As brancas começam. Clique na peça e depois no destino. Clique novamente na peça para cancelar a seleção. O círculo duplo identifica uma dama. Para iniciar outra partida, feche a janela e execute o programa novamente.
+
+## Demonstração no terminal
 
 ```powershell
 mvn compile exec:java -Dexec.mainClass="org.example.Main"
