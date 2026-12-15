@@ -1,6 +1,7 @@
 package org.example.net;
 
 import org.example.game.Player;
+import org.example.ui.Terminal;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -25,13 +26,10 @@ public final class HostGame {
                 GameSession.Reply resposta;
 
                 if (vez == EU) {
-                    System.out.print("Sua jogada: ");
-                    String entrada = console.readLine();
-                    if (entrada == null) return;
-                    entrada = entrada.trim();
+                    String comando = Terminal.lerComando(console, sessao.tabuleiro());
+                    if (comando == null) return;
                     remetente = EU;
-                    resposta = sessao.tratar(EU, entrada.equalsIgnoreCase("surrender")
-                            ? Protocol.DESISTIR : Protocol.JOGAR + " " + entrada);
+                    resposta = sessao.tratar(EU, comando);
                 } else {
                     System.out.println("Aguardando o adversário...");
                     String linha = conexao.receber();

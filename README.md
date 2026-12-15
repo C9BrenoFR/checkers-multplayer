@@ -8,15 +8,33 @@ Implementação em Java do jogo de damas (checkers), com as regras básicas do j
 - Java 25
 - Maven
 
-## Como executar
+## Interface gráfica (Swing)
+
+Execute o método `main` de `org.example.ui.JanelaJogo` na IDE ou use o PowerShell na raiz do projeto.
 
 ```powershell
-mvn compile exec:java -Dexec.mainClass="org.example.Main"
+mvn compile
+java -cp target/classes org.example.ui.JanelaJogo
+```
+
+- **Jogar localmente** permite que duas pessoas alternem as jogadas no mesmo computador.
+- **Hospedar** inicia a partida como brancas e espera uma conexão TCP na porta 5000.
+- **Entrar por IP** conecta as pretas ao endereço do anfitrião. Para testar no mesmo computador, abra uma segunda janela e use `127.0.0.1`.
+
+As brancas começam. Clique na peça e depois no destino. Clique novamente na peça para cancelar a seleção. O círculo duplo identifica uma dama. Para iniciar outra partida, feche a janela e execute o programa novamente.
+
+## Jogar pelo terminal
+
+```powershell
+mvn compile
+java -cp target/classes org.example.Main
 ```
 
 Ou, pela sua IDE, rode o método `main` da classe [`Main`](src/main/java/org/example/Main.java).
 
-Isso imprime o tutorial do jogo e o tabuleiro inicial no console.
+Escolha **1** para jogar no mesmo computador, **2** para hospedar, **3** para entrar por IP, **4** para consultar as regras ou **0** para sair. Em rede, o anfitrião joga de brancas e o convidado de pretas. Use a porta TCP 5000. Para jogar em dois terminais no mesmo computador, hospede no primeiro e informe `127.0.0.1` no segundo.
+
+Na sua vez, digite uma jogada como `b3 c4`, use `ajuda` para rever as regras ou `desistir` para encerrar a partida. O comando `surrender` também funciona. Ao fim da partida, o menu reaparece.
 
 ## Como rodar os testes
 
@@ -24,11 +42,15 @@ Isso imprime o tutorial do jogo e o tabuleiro inicial no console.
 mvn test
 ```
 
+Além das regras e da sessão de jogo, a suíte verifica o menu e os comandos (`MainTest`), a troca de mensagens com uma conexão simulada (`PartidaTerminalTest`) e os cliques no tabuleiro (`JanelaJogoTest`). Os testes de Swing são ignorados quando o Java está em modo `headless`, sem ambiente gráfico.
+
 ## Estrutura do projeto
 
 ```text
 src/main/java/org/example/
-├── Main.java            # Ponto de entrada; cria o tabuleiro e exibe o tutorial
+├── Main.java            # Menu e modos de jogo pelo terminal
+├── ui/                  # Janela Swing e leitura de comandos
+├── net/                 # Conexão, sessão e protocolo
 └── game/
     ├── Board.java        # Tabuleiro e regras do jogo
     ├── Move.java         # Representa um movimento (origem -> destino)
