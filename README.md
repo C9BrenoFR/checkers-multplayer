@@ -23,15 +23,18 @@ java -cp target/classes org.example.ui.JanelaJogo
 
 As brancas começam. Clique na peça e depois no destino. Clique novamente na peça para cancelar a seleção. O círculo duplo identifica uma dama. Para iniciar outra partida, feche a janela e execute o programa novamente.
 
-## Demonstração no terminal
+## Jogar pelo terminal
 
 ```powershell
-mvn compile exec:java -Dexec.mainClass="org.example.Main"
+mvn compile
+java -cp target/classes org.example.Main
 ```
 
 Ou, pela sua IDE, rode o método `main` da classe [`Main`](src/main/java/org/example/Main.java).
 
-Isso imprime o tutorial do jogo e o tabuleiro inicial no console.
+Escolha **1** para jogar no mesmo computador, **2** para hospedar, **3** para entrar por IP, **4** para consultar as regras ou **0** para sair. Em rede, o anfitrião joga de brancas e o convidado de pretas. Use a porta TCP 5000. Para jogar em dois terminais no mesmo computador, hospede no primeiro e informe `127.0.0.1` no segundo.
+
+Na sua vez, digite uma jogada como `b3 c4`, use `ajuda` para rever as regras ou `desistir` para encerrar a partida. O comando `surrender` também funciona. Ao fim da partida, o menu reaparece.
 
 ## Como rodar os testes
 
@@ -43,7 +46,9 @@ mvn test
 
 ```text
 src/main/java/org/example/
-├── Main.java            # Ponto de entrada; cria o tabuleiro e exibe o tutorial
+├── Main.java            # Menu e modos de jogo pelo terminal
+├── ui/                  # Janela Swing e leitura de comandos
+├── net/                 # Conexão, sessão e protocolo
 └── game/
     ├── Board.java        # Tabuleiro e regras do jogo
     ├── Move.java         # Representa um movimento (origem -> destino)
