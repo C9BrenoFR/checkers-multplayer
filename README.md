@@ -42,6 +42,8 @@ Na sua vez, digite uma jogada como `b3 c4`, use `ajuda` para rever as regras ou 
 mvn test
 ```
 
+Além das regras e da sessão de jogo, a suíte verifica o menu e os comandos (`MainTest`), a troca de mensagens com uma conexão simulada (`PartidaTerminalTest`) e os cliques no tabuleiro (`JanelaJogoTest`). Os testes de Swing são ignorados quando o Java está em modo `headless`, sem ambiente gráfico.
+
 ## Estrutura do projeto
 
 ```text
